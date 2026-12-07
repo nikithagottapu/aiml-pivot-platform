@@ -1,0 +1,17 @@
+# Node
+node_modules/
+server/dev.db.json
+
+# Python
+__pycache__/
+*.pyc
+venv/
+*.db
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
