@@ -5,10 +5,11 @@ actual libraries and frameworks an AI/ML engineer uses day to day. NumPy and
 Pandas topics include real, browser-executable practice (Pyodide can load
 these packages on import). The rest (Matplotlib/Seaborn, scikit-learn,
 PyTorch, Hugging Face Transformers, Requests, Pydantic, FastAPI, Streamlit,
-Docker, Pytest, MLflow, Airflow, Celery, the capstone) need a server,
-network access, a running process, a GPU, or a dataset a browser sandbox
-can't provide, so those get a theory + worked example instead of a live
-code editor. GenAI-specific topics (LangChain,
+Docker, Pytest, MLflow, Airflow, multithreading/multiprocessing, async/await,
+Celery, the capstone) need a server, network access, a running process,
+multiple CPU cores, a GPU, or a dataset a browser sandbox can't provide, so
+those get a theory + worked example instead of a live code editor.
+GenAI-specific topics (LangChain,
 embeddings/vector databases, RAG, LangGraph) live in their own Generative AI
 track, in content_genai.py.
 """
@@ -1216,6 +1217,186 @@ FRAMEWORKS_TOPICS_DATA = [
     },
     {
         "order": 17,
+        "title": "Multithreading vs Multiprocessing",
+        "theory_text": (
+            "Python offers two different ways to do more than one thing at once: "
+            "threads, which run inside the same process and share memory, and "
+            "processes, which run as fully separate copies of the Python "
+            "interpreter. They solve different problems, and picking the wrong "
+            "one is a common source of code that doesn't actually get faster."
+        ),
+        "explanation_text": (
+            "A thread is a lightweight unit of execution that lives inside a "
+            "process and shares that process's memory with every other thread in "
+            "it. A process is a separate, independent program with its own "
+            "memory space and its own Python interpreter. Starting a new process "
+            "costs more time and memory than starting a new thread, but processes "
+            "don't share memory with each other, so they can't accidentally step "
+            "on each other's data.\n\n"
+            "The detail that decides when to use which is CPython's Global "
+            "Interpreter Lock, usually just called the GIL. It allows only one "
+            "thread in a process to execute Python bytecode at any given moment, "
+            "even on a machine with many CPU cores. That means spinning up more "
+            "threads doesn't make CPU-heavy Python code, like a tight numerical "
+            "loop, run any faster, since the threads are still taking turns on "
+            "one core.\n\n"
+            "Where threads genuinely help is I/O-bound work: tasks that spend "
+            "most of their time waiting on something external, like a network "
+            "response, a file read, or a database query. A thread releases the "
+            "GIL while it's waiting, so other threads can run during that wait. "
+            "Calling ten different APIs is a good fit for threads, since each "
+            "call spends almost all its time waiting rather than computing.\n\n"
+            "Where processes help is CPU-bound work: tasks that spend their time "
+            "actually computing, like resizing a large batch of images or running "
+            "a heavy preprocessing step over a big dataset. Since each process "
+            "has its own interpreter and its own GIL, multiple processes can run "
+            "on multiple CPU cores at the same time, giving real parallelism. The "
+            "trade-off is that processes can't share Python objects directly; "
+            "passing data between them means explicitly sending copies through "
+            "a queue or pipe, which has its own overhead.\n\n"
+            "A simple rule of thumb: if a task is mostly waiting, reach for "
+            "threading (or async/await, covered next). If a task is mostly "
+            "computing, reach for multiprocessing."
+        ),
+        "example_code": (
+            "import threading\n"
+            "import multiprocessing\n"
+            "import time\n\n"
+            "def download_file(name):\n"
+            "    print(f\"starting {name}\")\n"
+            "    time.sleep(2)  # stands in for a slow network call\n"
+            "    print(f\"finished {name}\")\n\n"
+            "# Threading: good fit, since each call mostly just waits\n"
+            "threads = [threading.Thread(target=download_file, args=(f\"file{i}\",)) for i in range(3)]\n"
+            "for t in threads:\n"
+            "    t.start()\n"
+            "for t in threads:\n"
+            "    t.join()\n\n"
+            "def square_all(numbers):\n"
+            "    return [n * n for n in numbers]\n\n"
+            "# Multiprocessing: good fit, since this is pure computation\n"
+            "if __name__ == \"__main__\":\n"
+            "    with multiprocessing.Pool(processes=4) as pool:\n"
+            "        chunks = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\n"
+            "        results = pool.map(square_all, chunks)\n"
+            "        print(results)"
+        ),
+        "quiz": [
+            {
+                "question": "Why doesn't adding more threads speed up a CPU-heavy Python loop?",
+                "options": [
+                    "Python doesn't allow more than one thread to be created",
+                    "The Global Interpreter Lock (GIL) allows only one thread to execute Python bytecode at a time, so extra threads don't add real computing power",
+                    "Threads can only be used for printing to the screen",
+                    "Multiprocessing is required before any thread can start",
+                ],
+                "correct_index": 1,
+                "explanation": "CPython's GIL means only one thread runs Python bytecode at once, so threads don't provide real parallelism for CPU-bound work; they help mainly when a task is waiting on something, like I/O.",
+            },
+            {
+                "question": "A program needs to call 20 different external APIs and process the responses. Which approach fits best?",
+                "options": [
+                    "Multiprocessing, since this is CPU-bound work",
+                    "Threading (or async/await), since the program spends most of its time waiting on network responses rather than computing",
+                    "Neither; this can only be done one call at a time",
+                    "A single process with no concurrency at all, since that is always fastest",
+                ],
+                "correct_index": 1,
+                "explanation": "Calling external APIs is I/O-bound: most of the time is spent waiting on a response, which is exactly where threads (or async/await) help, since the GIL is released during that wait.",
+            },
+        ],
+    },
+    {
+        "order": 18,
+        "title": "Async/Await: Writing Asynchronous Python",
+        "theory_text": (
+            "async/await is Python's built-in way of writing concurrent code "
+            "that runs on a single thread. It's especially well suited to AI "
+            "applications that call several external APIs, like multiple LLM "
+            "requests, and don't want to wait for each one to finish before "
+            "starting the next."
+        ),
+        "explanation_text": (
+            "A function defined with async def is called a coroutine. Calling "
+            "it doesn't run it immediately; it creates a coroutine object that "
+            "has to be scheduled and run by an event loop, which is the piece "
+            "that keeps track of all the pending coroutines and decides which "
+            "one runs next. Inside a coroutine, the await keyword marks a point "
+            "where the code is waiting on something, like a network response, "
+            "and is willing to let the event loop run a different coroutine "
+            "until that something is ready.\n\n"
+            "This is a different mechanism from threading. With threads, the "
+            "operating system can pause a thread and switch to another one at "
+            "almost any point, which is called preemptive switching. With "
+            "async/await, everything runs on a single thread, and switching "
+            "between tasks only happens cooperatively, at an await point, "
+            "never in the middle of a line of code. That makes async code "
+            "easier to reason about, since two pieces of code never run at "
+            "literally the same instant and interfere with each other's "
+            "variables.\n\n"
+            "The real benefit shows up when multiple independent awaits are run "
+            "together. asyncio.gather() takes several coroutines and runs them "
+            "concurrently: instead of waiting for the first API call to fully "
+            "finish before starting the second, both calls are in flight at "
+            "once, and the total time is close to the slowest single call "
+            "rather than the sum of all of them.\n\n"
+            "A common mistake is mixing in a blocking call, like time.sleep() "
+            "or a plain synchronous requests.get(), inside an async function. "
+            "Those don't hand control back to the event loop, so they freeze "
+            "every other coroutine too. The fix is to use the async-aware "
+            "version instead, like asyncio.sleep() or an async HTTP client.\n\n"
+            "Put together with the previous topic: multiprocessing gives real "
+            "parallelism for CPU-bound work across cores; threading and "
+            "async/await both help with I/O-bound work, waiting on something "
+            "external, with async/await doing it on a single thread instead of "
+            "several."
+        ),
+        "example_code": (
+            "import asyncio\n"
+            "import time\n\n"
+            "async def call_model(name, delay):\n"
+            "    print(f\"calling {name}\")\n"
+            "    await asyncio.sleep(delay)  # stands in for an LLM API call\n"
+            "    print(f\"got response from {name}\")\n"
+            "    return f\"{name} result\"\n\n"
+            "async def main():\n"
+            "    start = time.time()\n"
+            "    results = await asyncio.gather(\n"
+            "        call_model(\"model_a\", 2),\n"
+            "        call_model(\"model_b\", 2),\n"
+            "        call_model(\"model_c\", 2),\n"
+            "    )\n"
+            "    print(results)\n"
+            "    print(f\"total time: {time.time() - start:.1f}s\")  # ~2s, not ~6s\n\n"
+            "asyncio.run(main())"
+        ),
+        "quiz": [
+            {
+                "question": "What does the await keyword actually do inside an async function?",
+                "options": [
+                    "It starts a brand new operating system thread",
+                    "It marks a point where the coroutine is waiting on something and lets the event loop run other coroutines in the meantime",
+                    "It permanently blocks every other coroutine until this one is completely done",
+                    "It converts the function into a multiprocessing worker",
+                ],
+                "correct_index": 1,
+                "explanation": "await hands control back to the event loop while the current coroutine is waiting, so other coroutines can make progress, rather than freezing the whole program.",
+            },
+            {
+                "question": "Why does calling asyncio.gather() on three API calls that each take 2 seconds finish in about 2 seconds instead of 6?",
+                "options": [
+                    "Because each call runs on a separate CPU core",
+                    "Because the three calls run concurrently on the event loop: while one is waiting on its response, the others can proceed",
+                    "Because asyncio.gather() skips two of the three calls",
+                    "Because the calls are cached from a previous run",
+                ],
+                "correct_index": 1,
+                "explanation": "asyncio.gather() runs the coroutines concurrently rather than one after another, so the total time is close to the slowest individual call rather than the sum of all three.",
+            },
+        ],
+    },
+    {
+        "order": 19,
         "title": "Celery: Background Tasks and Async Job Processing",
         "theory_text": (
             "Celery is a task queue that lets slow or resource-intensive work, like "
@@ -1285,7 +1466,7 @@ FRAMEWORKS_TOPICS_DATA = [
         ],
     },
     {
-        "order": 18,
+        "order": 20,
         "title": "Capstone: Serving an ML Model with FastAPI",
         "theory_text": (
             "Bringing this track together, a complete, minimal ML service "
