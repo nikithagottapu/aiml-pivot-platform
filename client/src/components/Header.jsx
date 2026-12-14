@@ -20,6 +20,14 @@ export default function Header({ user, onSignOut, onHome }) {
     <header>
       <div className="brand"><h1><button type="button" className="brand-home" onClick={onHome}>UpshiftAI</button></h1></div>
       <div className="header-actions">
+        {user && (
+          <button type="button" className="icon-btn" onClick={onHome} title="Home" aria-label="Home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 11l9-8 9 8" />
+              <path d="M5 10v10h5v-6h4v6h5V10" />
+            </svg>
+          </button>
+        )}
         <button className="icon-btn" onClick={toggle} title="Toggle light/dark theme" aria-label="Toggle light/dark theme">
           {theme === 'dark' ? '🌙' : '☀️'}
         </button>
