@@ -1,22 +1,57 @@
 # UpshiftAI — AI/ML career-pivot learning platform
 
-In-progress rebuild. This repo currently holds three pieces, mid-transition:
+8 learning tracks, 114 topics, in-browser Python practice and quizzes.
 
-- **`frontend/`** — the current hand-built single-page UI (`preview.html`), 8 learning
-  tracks / 112 topics, Pyodide-based in-browser Python practice. Still localStorage-based
-  for progress; will be rebuilt in React once the backend below is solid.
-- **`server/`** — the new Node.js/Express backend: passwordless signup/login via
-  email OTP, JWT sessions. Currently uses a local JSON file (`lowdb`) as a stand-in
-  database (see `src/data/db.js`) until a real MongoDB connection is wired in.
-  Copy `server/.env.example` to `server/.env` before running.
-- **`backend-fastapi/`** — the earlier FastAPI + SQLite dev backend used to author
-  and preview the 8 tracks of course content. Being superseded by `server/` + MongoDB.
+| Folder | What it is |
+|---|---|
+| `client/` | React app (Vite) |
+| `server/` | Express API: email-code login, content, progress, quiz scoring. MongoDB via Mongoose |
+| `python/` | Content loader, and a FastAPI service that writes practice hints with Claude |
+| `content/` | `tracks.json`, the source of all course content |
 
-## Running the Node backend locally
+`frontend/` and `backend-fastapi/` are the previous version. Nothing above uses them.
+
+Learner code runs in the browser with Pyodide, never on the server.
+
+## Run locally
+
+Needs Node 18+ and Python 3.11+.
 
 ```bash
-cd server
-cp .env.example .env
-npm install
-npm start
+npm run setup                          # once
+cp server/.env.example server/.env     # once
+npm run dev
 ```
+
+Open http://localhost:5173. By default no email is sent: the login code is printed in the terminal. To email codes, set
+`GMAIL_USER` and `GMAIL_APP_PASSWORD` in `server/.env` (or the root `.env` for Docker) and restart.
+
+The first run downloads MongoDB (about 600 MB); data is kept in `server/.data`.
+To use Atlas or your own MongoDB, set `MONGODB_URI` in `server/.env`.
+
+"Get a hint" needs `ANTHROPIC_API_KEY` in `server/.env` (or a sign-in with `ant auth login`).
+Each hint is a paid API call, limited to 30 per user per hour.
+
+## Run with Docker
+
+```bash
+cp .env.example .env    # fill in the two secrets
+docker compose up --build
+```
+
+Open http://localhost:8080. Login codes appear in `docker compose logs server`.
+
+## Editing content
+
+Change `content/tracks.json`, then run `node scripts/python.js load_content.py`.
+Keep each topic's `key` unchanged: saved progress refers to it.
+
+## Tests
+
+```bash
+npm test
+```
+
+## Before deploying
+
+Gmail suits only small groups (it limits daily sending), and the login token is kept in the browser's localStorage.

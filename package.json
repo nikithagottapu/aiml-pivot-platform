@@ -1,0 +1,13 @@
+{
+  "name": "upshiftai",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "setup": "npm install && npm install --prefix server && npm install --prefix client && node scripts/python.js setup",
+    "dev": "concurrently -n db,api,web,content,hints \"npm run db --prefix server\" \"npm start --prefix server\" \"npm run dev --prefix client\" \"node scripts/python.js load_content.py\" \"node scripts/python.js -m uvicorn hint_service:app --port 8001\" --kill-others-on-fail",
+    "test": "npm test --prefix server && node scripts/python.js -m pytest -q"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  }
+}

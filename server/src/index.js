@@ -1,24 +1,21 @@
 import 'dotenv/config';
-import express from 'express';
-import cors from 'cors';
-import authRoutes from './routes/auth.js';
-import meRoutes from './routes/me.js';
+import { createApp } from './app.js';
+import { connectDb } from './db.js';
 
-const app = express();
-app.use(cors());
-app.use(express.json());
+if (!process.env.JWT_SECRET) {
+  console.error('JWT_SECRET is not set. Copy .env.example to .env first.');
+  process.exit(1);
+}
 
-app.get('/api/health', (req, res) => res.json({ ok: true }));
-
-app.use('/api/auth', authRoutes);
-app.use('/api', meRoutes);
-
-app.use((err, req, res, next) => {
-  console.error(err);
-  res.status(500).json({ error: 'Something went wrong on the server.' });
-});
-
+// The database may still be starting (the first local run downloads it).
+for (;;) {
+  try {
+    await connectDb();
+    break;
+  } catch (err) {
+    console.log(`Waiting for MongoDB: ${err.message}`);
+    await new Promise((resolve) => setTimeout(resolve, 3000));
+  }
+}
 const port = process.env.PORT || 4000;
-app.listen(port, () => {
-  console.log(`UpshiftAI backend listening on http://localhost:${port}`);
-});
+createApp().listen(port, () => console.log(`UpshiftAI backend listening on http://localhost:${port}`));

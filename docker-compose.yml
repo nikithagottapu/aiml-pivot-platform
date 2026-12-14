@@ -1,0 +1,47 @@
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  content:
+    build: { context: ., dockerfile: python/Dockerfile }
+    command: ["python", "load_content.py"]
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/upshift
+    depends_on:
+      mongo: { condition: service_healthy }
+
+  hints:
+    build: { context: ., dockerfile: python/Dockerfile }
+    environment:
+      AI_SERVICE_SECRET: ${AI_SERVICE_SECRET:?set it in .env}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+
+  server:
+    build: ./server
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/upshift
+      JWT_SECRET: ${JWT_SECRET:?set it in .env}
+      AI_SERVICE_URL: http://hints:8001
+      TRUST_PROXY: "1"
+      GMAIL_USER: ${GMAIL_USER:-}
+      GMAIL_APP_PASSWORD: ${GMAIL_APP_PASSWORD:-}
+      AI_SERVICE_SECRET: ${AI_SERVICE_SECRET:?set it in .env}
+    depends_on:
+      content: { condition: service_completed_successfully }
+
+  client:
+    build: ./client
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - server
+
+volumes:
+  mongo-data:

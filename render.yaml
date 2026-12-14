@@ -1,0 +1,20 @@
+# One free web service: Express serves the API and the built React app.
+# Values marked sync: false are typed into the Render dashboard, never committed.
+services:
+  - type: web
+    name: upshiftai
+    runtime: node
+    plan: free
+    buildCommand: >-
+      npm ci --prefix client --include=dev && npm run build --prefix client &&
+      MONGOMS_DISABLE_POSTINSTALL=1 npm ci --prefix server --omit=dev
+    startCommand: npm start --prefix server
+    healthCheckPath: /api/health
+    envVars:
+      - { key: NODE_VERSION, value: "20" }
+      - { key: NODE_ENV, value: production }
+      - { key: TRUST_PROXY, value: "1" }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: MONGODB_URI, sync: false }
+      - { key: BREVO_API_KEY, sync: false }
+      - { key: EMAIL_FROM, sync: false }

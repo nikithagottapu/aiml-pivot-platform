@@ -15,3 +15,7 @@ venv/
 
 # OS
 .DS_Store
+
+# Local database and builds
+server/.data/
+client/dist/

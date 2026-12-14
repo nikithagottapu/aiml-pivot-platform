@@ -5,14 +5,20 @@
   "type": "module",
   "scripts": {
     "start": "node src/index.js",
-    "dev": "node --watch src/index.js"
+    "dev": "node --watch src/index.js",
+    "db": "node scripts/dev-db.js",
+    "test": "node --test test/"
   },
   "dependencies": {
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.21.2",
+    "express-rate-limit": "^7.5.1",
     "jsonwebtoken": "^9.0.2",
-    "lowdb": "^7.0.1",
-    "nanoid": "^5.0.9"
+    "mongoose": "^8.24.13",
+    "nodemailer": "^10.6.7"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.4.3"
   }
 }
