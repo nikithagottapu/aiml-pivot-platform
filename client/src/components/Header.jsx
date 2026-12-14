@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 const initialTheme = () =>
   localStorage.getItem('theme') ?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
-export default function Header({ user, onSignOut }) {
+export default function Header({ user, onSignOut, onHome }) {
   const [theme, setTheme] = useState(initialTheme);
 
   useEffect(() => {
@@ -18,7 +18,7 @@ export default function Header({ user, onSignOut }) {
 
   return (
     <header>
-      <div className="brand"><h1>UpshiftAI</h1></div>
+      <div className="brand"><h1><button type="button" className="brand-home" onClick={onHome}>UpshiftAI</button></h1></div>
       <div className="header-actions">
         <button className="icon-btn" onClick={toggle} title="Toggle light/dark theme" aria-label="Toggle light/dark theme">
           {theme === 'dark' ? '🌙' : '☀️'}

@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react';
 import { api } from '../lib/api.js';
 import { fmtDate } from '../lib/dates.js';
 import Sidebar from '../components/Sidebar.jsx';
+import HomePage from './HomePage.jsx';
 import TopicView from '../components/TopicView.jsx';
 import ProgressPanel from '../components/ProgressPanel.jsx';
 import ActivityCalendar from '../components/ActivityCalendar.jsx';
 
-export default function LearnPage() {
+export default function LearnPage({ homeRequest }) {
   const [tracks, setTracks] = useState(null);
   const [progress, setProgress] = useState(null);
   const [topicKey, setTopicKey] = useState(null);
@@ -20,11 +21,14 @@ export default function LearnPage() {
         if (!content.tracks.length) throw new Error('No content yet. Run python/load_content.py.');
         setTracks(content.tracks);
         setProgress(saved);
-        setOpenSlug(content.tracks[0].slug);
-        setTopicKey(content.tracks[0].topics[0].key);
       })
       .catch((err) => setError(err.message));
   }, []);
+
+  useEffect(() => {
+    setTopicKey(null);
+    setOpenSlug(null);
+  }, [homeRequest]);
 
   useEffect(() => {
     if (!topicKey) return undefined;
@@ -40,7 +44,7 @@ export default function LearnPage() {
 
   const completed = new Set(progress.completed);
   const track = tracks.find((t) => t.topics.some((p) => p.key === topicKey));
-  const index = track.topics.findIndex((p) => p.key === topicKey);
+  const index = track?.topics.findIndex((p) => p.key === topicKey);
 
   async function setCompleted(key, value) {
     try {
@@ -63,31 +67,37 @@ export default function LearnPage() {
         />
       </aside>
       <main>
-        <div className="crumb-bar">
-          <div className="crumb-left">
-            <span className="crumb-track">{track.name}</span> &nbsp;/&nbsp; Topic {index + 1} of {track.topics.length}
-          </div>
-          <div className="crumb-nav">
-            <button className="crumb-btn" disabled={index === 0} onClick={() => setTopicKey(track.topics[index - 1].key)}>
-              &larr; Prev
-            </button>
-            <button className="crumb-btn" disabled={index === track.topics.length - 1} onClick={() => setTopicKey(track.topics[index + 1].key)}>
-              Next &rarr;
-            </button>
-          </div>
-        </div>
-        {error && <p className="error-text">{error}</p>}
-        <div className="content-card">
-          {topic?.key === topicKey ? (
-            <TopicView
-              key={topic.key}
-              topic={topic}
-              completed={completed.has(topic.key)}
-              onToggleComplete={(value) => setCompleted(topic.key, value)}
-              onProgress={setProgress}
-            />
-          ) : <p>Loading...</p>}
-        </div>
+        {!track ? (
+          <HomePage tracks={tracks} onPick={(t) => { setOpenSlug(t.slug); setTopicKey(t.topics[0].key); }} />
+        ) : (
+          <>
+            <div className="crumb-bar">
+              <div className="crumb-left">
+                <span className="crumb-track">{track.name}</span> &nbsp;/&nbsp; Topic {index + 1} of {track.topics.length}
+              </div>
+              <div className="crumb-nav">
+                <button className="crumb-btn" disabled={index === 0} onClick={() => setTopicKey(track.topics[index - 1].key)}>
+                  &larr; Prev
+                </button>
+                <button className="crumb-btn" disabled={index === track.topics.length - 1} onClick={() => setTopicKey(track.topics[index + 1].key)}>
+                  Next &rarr;
+                </button>
+              </div>
+            </div>
+            {error && <p className="error-text">{error}</p>}
+            <div className="content-card">
+              {topic?.key === topicKey ? (
+                <TopicView
+                  key={topic.key}
+                  topic={topic}
+                  completed={completed.has(topic.key)}
+                  onToggleComplete={(value) => setCompleted(topic.key, value)}
+                  onProgress={setProgress}
+                />
+              ) : <p>Loading...</p>}
+            </div>
+          </>
+        )}
       </main>
       <aside className="sidebar-right">
         <ProgressPanel tracks={tracks} completed={completed} />

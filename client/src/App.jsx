@@ -8,6 +8,7 @@ export default function App() {
   const [user, setUser] = useState(null);
   const [checking, setChecking] = useState(hasToken());
   const [error, setError] = useState('');
+  const [homeRequest, setHomeRequest] = useState(0);
 
   useEffect(() => {
     onSessionExpired(() => setUser(null));
@@ -31,9 +32,9 @@ export default function App() {
 
   return (
     <>
-      <Header user={user} onSignOut={signOut} />
+      <Header user={user} onSignOut={signOut} onHome={() => setHomeRequest((n) => n + 1)} />
       {checking ? <p className="auth-card">Loading...</p>
-        : user ? <LearnPage />
+        : user ? <LearnPage homeRequest={homeRequest} />
         : <AuthPage onSignedIn={signIn} initialError={error} />}
     </>
   );
