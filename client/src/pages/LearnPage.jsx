@@ -56,16 +56,18 @@ export default function LearnPage({ homeRequest }) {
 
   return (
     <div className="layout">
-      <aside className="sidebar-left">
-        <Sidebar
-          tracks={tracks}
-          completed={completed}
-          openSlug={openSlug}
-          activeKey={topicKey}
-          onToggle={(slug) => setOpenSlug(slug === openSlug ? null : slug)}
-          onSelect={setTopicKey}
-        />
-      </aside>
+      {track && (
+        <aside className="sidebar-left">
+          <Sidebar
+            tracks={tracks}
+            completed={completed}
+            openSlug={openSlug}
+            activeKey={topicKey}
+            onToggle={(slug) => setOpenSlug(slug === openSlug ? null : slug)}
+            onSelect={setTopicKey}
+          />
+        </aside>
+      )}
       <main>
         {!track ? (
           <HomePage tracks={tracks} onPick={(t) => { setOpenSlug(t.slug); setTopicKey(t.topics[0].key); }} />
