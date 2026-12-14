@@ -17,6 +17,7 @@ const topicSchema = new mongoose.Schema(
     exampleCode: String,
     diagramSvg: String,
     practiceInstructions: String,
+    hint: String,
     starterCode: String,
     solutionCode: String,
     quiz: [{ _id: false, q: String, options: [String], correct: Number, explanation: String }],

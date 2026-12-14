@@ -13,6 +13,7 @@
         "exampleCode": "name = \"John\"\nage = 28\nheight = 1.80\nis_employed = True\n\nprint(name, type(name))\nprint(age, type(age))",
         "diagramSvg": "",
         "practiceInstructions": "Create three variables for a person: their name, their age, and their height in meters. Then print each one alongside its type, so you can see Python's type detection in action for yourself.",
+        "hint": "Make one variable for each fact. Text goes in quotes, a whole number has no decimal point, a height in meters does. type(x) tells you what a variable holds.",
         "starterCode": "name = \nage = \nheight = \n\nprint(name, type(name))\nprint(age, type(age))\nprint(height, type(height))\n",
         "solutionCode": "name = \"James\"\nage = 28\nheight = 1.80\n\nprint(name, type(name))\nprint(age, type(age))\nprint(height, type(height))\n",
         "quiz": [
@@ -60,6 +61,7 @@
         "exampleCode": "a, b = 17, 5\nprint(a // b)   # floor division\nprint(a % b)    # remainder\n\nage = 20\nprint(age >= 18 and age < 65)",
         "diagramSvg": "",
         "practiceInstructions": "Write a function is_leap_year(year) that returns True if the year is a leap year. A year is a leap year if it's divisible by 4, except years divisible by 100 are not leap years, unless they're also divisible by 400.",
+        "hint": "The % operator gives the remainder, so year % 4 == 0 means divisible by 4. Join the three rules with and / or, and use brackets to group the last two.",
         "starterCode": "def is_leap_year(year):\n    # your code here\n    pass\n\nprint(is_leap_year(2024))\nprint(is_leap_year(1900))\nprint(is_leap_year(2000))\n",
         "solutionCode": "def is_leap_year(year):\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n\nprint(is_leap_year(2024))\nprint(is_leap_year(1900))\nprint(is_leap_year(2000))\n",
         "quiz": [
@@ -96,6 +98,7 @@
         "exampleCode": "name = \"  Emma  \"\nclean_name = name.strip()\nprint(f\"Hello, {clean_name.upper()}!\")\n\nwords = \"python,is,fun\".split(\",\")\nprint(words)",
         "diagramSvg": "",
         "practiceInstructions": "Write a function reverse_words(sentence) that takes a sentence and returns it with the order of the words reversed (not the letters). For example, 'Python is fun' should become 'fun is Python'.",
+        "hint": "split() turns a sentence into a list of words. Reverse that list, then glue it back with \" \".join(...).",
         "starterCode": "def reverse_words(sentence):\n    # your code here\n    pass\n\nprint(reverse_words(\"Python is fun\"))\n",
         "solutionCode": "def reverse_words(sentence):\n    words = sentence.split()\n    return \" \".join(reversed(words))\n\nprint(reverse_words(\"Python is fun\"))\n",
         "quiz": [
@@ -132,6 +135,7 @@
         "exampleCode": "score = 72\nif score >= 90:\n    grade = \"A\"\nelif score >= 70:\n    grade = \"B\"\nelse:\n    grade = \"C\"\n\nfor number in range(3):\n    print(number)",
         "diagramSvg": "",
         "practiceInstructions": "Write a loop that checks numbers 1 through 15. For multiples of 3, print \"Fizz\". For multiples of 5, print \"Buzz\". For multiples of both, print \"FizzBuzz\". Otherwise, print the number itself.",
+        "hint": "Check the \"both 3 and 5\" case first, otherwise an earlier branch catches it. range(1, 16) stops at 15.",
         "starterCode": "for i in range(1, 16):\n    # your logic here\n    pass\n",
         "solutionCode": "for i in range(1, 16):\n    if i % 3 == 0 and i % 5 == 0:\n        print(\"FizzBuzz\")\n    elif i % 3 == 0:\n        print(\"Fizz\")\n    elif i % 5 == 0:\n        print(\"Buzz\")\n    else:\n        print(i)\n",
         "quiz": [
@@ -168,6 +172,7 @@
         "exampleCode": "fruits = [\"apple\", \"banana\"]\nfruits.append(\"cherry\")\nfruits.insert(1, \"mango\")\nprint(fruits)\nprint(fruits[-1])",
         "diagramSvg": "",
         "practiceInstructions": "Write a function remove_duplicates(items) that returns a new list with duplicate values removed, keeping only the first occurrence of each item and preserving the original order.",
+        "hint": "Keep a second empty list. Go through the items and append each one only if it is not already there.",
         "starterCode": "def remove_duplicates(items):\n    # your code here\n    pass\n\nprint(remove_duplicates([1, 2, 2, 3, 1, 4]))\n",
         "solutionCode": "def remove_duplicates(items):\n    seen = []\n    for item in items:\n        if item not in seen:\n            seen.append(item)\n    return seen\n\nprint(remove_duplicates([1, 2, 2, 3, 1, 4]))\n",
         "quiz": [
@@ -204,6 +209,7 @@
         "exampleCode": "point = (3, 7)\nx, y = point\nprint(x, y)\n\ndef min_max(numbers):\n    return min(numbers), max(numbers)\n\nlowest, highest = min_max([4, 1, 9, 2])\nprint(lowest, highest)",
         "diagramSvg": "",
         "practiceInstructions": "Write a function stats(numbers) that returns a tuple containing the minimum, maximum, and average of a list of numbers, then unpack the result into three separate variables and print them.",
+        "hint": "min(), max(), sum() and len() do the work. Return three values separated by commas, and unpack them with three names on the left.",
         "starterCode": "def stats(numbers):\n    # your code here\n    pass\n\nlow, high, avg = stats([4, 8, 15, 16, 23])\nprint(low, high, avg)\n",
         "solutionCode": "def stats(numbers):\n    return min(numbers), max(numbers), sum(numbers) / len(numbers)\n\nlow, high, avg = stats([4, 8, 15, 16, 23])\nprint(low, high, avg)\n",
         "quiz": [
@@ -240,6 +246,7 @@
         "exampleCode": "ages = {\"John\": 28, \"Emma\": 34}\nages[\"James\"] = 41\nprint(ages.get(\"Sara\", \"not found\"))\n\nfor name, age in ages.items():\n    print(name, age)",
         "diagramSvg": "",
         "practiceInstructions": "Write a function char_count(text) that returns a dictionary mapping each character in the string to how many times it appears.",
+        "hint": "Start with an empty dictionary and loop over the text. counts.get(ch, 0) gives 0 for a character you have not seen yet.",
         "starterCode": "def char_count(text):\n    # your code here\n    pass\n\nprint(char_count(\"banana\"))\n",
         "solutionCode": "def char_count(text):\n    counts = {}\n    for ch in text:\n        counts[ch] = counts.get(ch, 0) + 1\n    return counts\n\nprint(char_count(\"banana\"))\n",
         "quiz": [
@@ -276,6 +283,7 @@
         "exampleCode": "a = {1, 2, 3, 4}\nb = {3, 4, 5, 6}\nprint(a & b)   # intersection\nprint(a | b)   # union\nprint(a - b)   # difference",
         "diagramSvg": "",
         "practiceInstructions": "Write a function common_elements(list1, list2) that returns a list of elements that appear in both input lists, with no duplicates, using sets.",
+        "hint": "set(list1) & set(list2) keeps only what is in both. Turn the result back into a list.",
         "starterCode": "def common_elements(list1, list2):\n    # your code here\n    pass\n\nprint(common_elements([1, 2, 3, 4], [3, 4, 5]))\n",
         "solutionCode": "def common_elements(list1, list2):\n    return list(set(list1) & set(list2))\n\nprint(common_elements([1, 2, 3, 4], [3, 4, 5]))\n",
         "quiz": [
@@ -312,6 +320,7 @@
         "exampleCode": "def greet(name, greeting=\"Hello\"):\n    return f\"{greeting}, {name}!\"\n\nprint(greet(\"Emma\"))\nprint(greet(\"Emma\", \"Hi\"))",
         "diagramSvg": "",
         "practiceInstructions": "Write a function is_palindrome(s) that returns True if the string reads the same forwards and backwards, ignoring letter case, and False otherwise.",
+        "hint": "Lowercase the string first. s[::-1] gives it reversed, then compare the two.",
         "starterCode": "def is_palindrome(s):\n    # your code here\n    pass\n\nprint(is_palindrome(\"Racecar\"))\nprint(is_palindrome(\"hello\"))\n",
         "solutionCode": "def is_palindrome(s):\n    cleaned = s.lower()\n    return cleaned == cleaned[::-1]\n\nprint(is_palindrome(\"Racecar\"))\nprint(is_palindrome(\"hello\"))\n",
         "quiz": [
@@ -348,6 +357,7 @@
         "exampleCode": "people = [(\"John\", 28), (\"Emma\", 22), (\"James\", 35)]\npeople.sort(key=lambda person: person[1])\nprint(people)",
         "diagramSvg": "",
         "practiceInstructions": "Using filter() and a lambda, write code that produces a list of only the even numbers from the list [1, 2, 3, 4, 5, 6, 7, 8].",
+        "hint": "filter(function, items) keeps items where the function returns True. A number is even when x % 2 == 0. Wrap the result in list().",
         "starterCode": "numbers = [1, 2, 3, 4, 5, 6, 7, 8]\nevens = []  # replace with filter + lambda\nprint(evens)\n",
         "solutionCode": "numbers = [1, 2, 3, 4, 5, 6, 7, 8]\nevens = list(filter(lambda x: x % 2 == 0, numbers))\nprint(evens)\n",
         "quiz": [
@@ -384,6 +394,7 @@
         "exampleCode": "def describe(**kwargs):\n    for key, value in kwargs.items():\n        print(f\"{key}: {value}\")\n\ndescribe(city=\"London\", occupation=\"Engineer\")\n\nnumbers = [1, 2, 3]\nprint(*numbers)",
         "diagramSvg": "",
         "practiceInstructions": "Write a function average(*numbers) that accepts any number of numeric arguments and returns their average.",
+        "hint": "Inside the function, numbers is a tuple of everything passed in. Divide its sum by its length.",
         "starterCode": "def average(*numbers):\n    # your code here\n    pass\n\nprint(average(2, 4, 6))\nprint(average(10, 20, 30, 40))\n",
         "solutionCode": "def average(*numbers):\n    return sum(numbers) / len(numbers)\n\nprint(average(2, 4, 6))\nprint(average(10, 20, 30, 40))\n",
         "quiz": [
@@ -420,6 +431,7 @@
         "exampleCode": "squares = [x**2 for x in range(5)]\nprint(squares)\n\nevens = [x for x in range(10) if x % 2 == 0]\nprint(evens)\n\nsquares_map = {x: x**2 for x in range(5)}\nprint(squares_map)",
         "diagramSvg": "",
         "practiceInstructions": "Using a single list comprehension, build a list of the squares of only the odd numbers from 1 to 10.",
+        "hint": "The pattern is [expression for x in range(...) if condition]. An odd number has x % 2 != 0.",
         "starterCode": "result = []  # replace with a comprehension\nprint(result)\n",
         "solutionCode": "result = [x**2 for x in range(1, 11) if x % 2 != 0]\nprint(result)\n",
         "quiz": [
@@ -456,6 +468,7 @@
         "exampleCode": "class Dog:\n    def __init__(self, name, breed):\n        self.name = name\n        self.breed = breed\n\n    def bark(self):\n        return f\"{self.name} says Woof!\"\n\nrex = Dog(\"Rex\", \"Labrador\")\nprint(rex.bark())",
         "diagramSvg": "",
         "practiceInstructions": "Create a class BankAccount with a balance that starts at 0, a deposit(amount) method, and a withdraw(amount) method that refuses to let the balance go negative.",
+        "hint": "Set self.balance = 0 inside __init__. In withdraw, compare the amount with the balance before subtracting.",
         "starterCode": "class BankAccount:\n    def __init__(self):\n        self.balance = 0\n\n    def deposit(self, amount):\n        pass\n\n    def withdraw(self, amount):\n        pass\n\nacc = BankAccount()\nacc.deposit(100)\nacc.withdraw(30)\nprint(acc.balance)\n",
         "solutionCode": "class BankAccount:\n    def __init__(self):\n        self.balance = 0\n\n    def deposit(self, amount):\n        self.balance += amount\n\n    def withdraw(self, amount):\n        if amount <= self.balance:\n            self.balance -= amount\n        else:\n            print(\"Insufficient funds\")\n\nacc = BankAccount()\nacc.deposit(100)\nacc.withdraw(30)\nprint(acc.balance)\n",
         "quiz": [
@@ -492,6 +505,7 @@
         "exampleCode": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        return f\"{self.name} makes a sound\"\n\nclass Cat(Animal):\n    def speak(self):\n        return f\"{self.name} says Meow\"\n\nfor animal in [Animal(\"Generic\"), Cat(\"Whiskers\")]:\n    print(animal.speak())",
         "diagramSvg": "",
         "practiceInstructions": "Create a base class Shape with a method area() that returns 0. Create a subclass Square that overrides area() to return the square of its side length, given in its constructor.",
+        "hint": "Write class Square(Shape). Save the side in __init__, and define area() again in Square.",
         "starterCode": "class Shape:\n    def area(self):\n        return 0\n\nclass Square(Shape):\n    def __init__(self, side):\n        self.side = side\n    # override area() here\n\nsq = Square(4)\nprint(sq.area())\n",
         "solutionCode": "class Shape:\n    def area(self):\n        return 0\n\nclass Square(Shape):\n    def __init__(self, side):\n        self.side = side\n\n    def area(self):\n        return self.side ** 2\n\nsq = Square(4)\nprint(sq.area())\n",
         "quiz": [
@@ -528,6 +542,7 @@
         "exampleCode": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __str__(self):\n        return f\"Point({self.x}, {self.y})\"\n\n    def __eq__(self, other):\n        return self.x == other.x and self.y == other.y\n\np1 = Point(1, 2)\nprint(p1)\nprint(p1 == Point(1, 2))",
         "diagramSvg": "",
         "practiceInstructions": "Add __str__ and __eq__ methods to a Rectangle class (with width and height attributes) so that printing an instance shows its dimensions, and two rectangles with the same width and height compare as equal.",
+        "hint": "__str__ must return a string, not print it. __eq__ takes self and other and returns True when both width and height match.",
         "starterCode": "class Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n    # add __str__ and __eq__ here\n\nr1 = Rectangle(3, 4)\nr2 = Rectangle(3, 4)\nprint(r1)\nprint(r1 == r2)\n",
         "solutionCode": "class Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    def __str__(self):\n        return f\"Rectangle({self.width}x{self.height})\"\n\n    def __eq__(self, other):\n        return self.width == other.width and self.height == other.height\n\nr1 = Rectangle(3, 4)\nr2 = Rectangle(3, 4)\nprint(r1)\nprint(r1 == r2)\n",
         "quiz": [
@@ -564,6 +579,7 @@
         "exampleCode": "from abc import ABC, abstractmethod\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self):\n        pass\n\nclass Circle(Shape):\n    def __init__(self, radius):\n        self.radius = radius\n\n    def area(self):\n        return 3.14159 * self.radius ** 2\n\nclass Square(Shape):\n    def __init__(self, side):\n        self.side = side\n\n    def area(self):\n        return self.side ** 2\n\nshapes = [Circle(3), Square(4)]\nfor shape in shapes:\n    print(shape.area())",
         "diagramSvg": "",
         "practiceInstructions": "Create an abstract class Vehicle with an abstract method fuel_type(). Then create two subclasses, Car and MotorBike, each implementing fuel_type() to return a different string. Create one instance of each and print its fuel type.",
+        "hint": "Import ABC and abstractmethod from abc. Vehicle inherits from ABC, and each subclass must define fuel_type().",
         "starterCode": "from abc import ABC, abstractmethod\n\nclass Vehicle(ABC):\n    # add an abstract method fuel_type here\n    pass\n\n# define Car and MotorBike subclasses here\n",
         "solutionCode": "from abc import ABC, abstractmethod\n\nclass Vehicle(ABC):\n    @abstractmethod\n    def fuel_type(self):\n        pass\n\nclass Car(Vehicle):\n    def fuel_type(self):\n        return \"Petrol\"\n\nclass MotorBike(Vehicle):\n    def fuel_type(self):\n        return \"Petrol\"\n\ncar = Car()\nbike = MotorBike()\nprint(car.fuel_type())\nprint(bike.fuel_type())\n",
         "quiz": [
@@ -600,6 +616,7 @@
         "exampleCode": "def safe_divide(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        print(\"Can't divide by zero\")\n        return None\n\nprint(safe_divide(10, 2))\nprint(safe_divide(10, 0))",
         "diagramSvg": "",
         "practiceInstructions": "Write a function parse_age(text) that tries to convert text into an integer and return it. If the conversion fails (raises a ValueError), catch it and return None instead.",
+        "hint": "Put int(text) inside try. Add except ValueError and return None there.",
         "starterCode": "def parse_age(text):\n    # your code here\n    pass\n\nprint(parse_age(\"28\"))\nprint(parse_age(\"abc\"))\n",
         "solutionCode": "def parse_age(text):\n    try:\n        return int(text)\n    except ValueError:\n        return None\n\nprint(parse_age(\"28\"))\nprint(parse_age(\"abc\"))\n",
         "quiz": [
@@ -636,6 +653,7 @@
         "exampleCode": "with open(\"notes.txt\", \"w\") as f:\n    f.write(\"first line\\n\")\n    f.write(\"second line\\n\")\n\nwith open(\"notes.txt\", \"r\") as f:\n    for line in f:\n        print(line.strip())",
         "diagramSvg": "",
         "practiceInstructions": "Write a function count_lines(filename) that opens a file and returns the number of lines it contains. Test it by first writing a small file, then counting its lines.",
+        "hint": "Use with open(filename, \"w\") to write a few lines ending in \\n, then open it again to read. readlines() gives one list item per line.",
         "starterCode": "def count_lines(filename):\n    # your code here\n    pass\n\nwith open(\"sample.txt\", \"w\") as f:\n    f.write(\"one\\ntwo\\nthree\\n\")\n\nprint(count_lines(\"sample.txt\"))\n",
         "solutionCode": "def count_lines(filename):\n    with open(filename, \"r\") as f:\n        return len(f.readlines())\n\nwith open(\"sample.txt\", \"w\") as f:\n    f.write(\"one\\ntwo\\nthree\\n\")\n\nprint(count_lines(\"sample.txt\"))\n",
         "quiz": [
@@ -672,6 +690,7 @@
         "exampleCode": "import math\nimport random\n\nprint(math.sqrt(16))\nprint(random.randint(1, 6))",
         "diagramSvg": "",
         "practiceInstructions": "Write a function roll_die() that uses the random module to return a random integer between 1 and 6, inclusive, simulating a six-sided die.",
+        "hint": "random.randint(a, b) includes both a and b. Remember to import random.",
         "starterCode": "import random\n\ndef roll_die():\n    # your code here\n    pass\n\nprint(roll_die())\n",
         "solutionCode": "import random\n\ndef roll_die():\n    return random.randint(1, 6)\n\nprint(roll_die())\n",
         "quiz": [
@@ -708,6 +727,7 @@
         "exampleCode": "# From a terminal, not inside Python itself:\n# python -m venv venv\n# source venv/bin/activate\n# pip install requests\n# pip freeze > requirements.txt",
         "diagramSvg": "",
         "practiceInstructions": "Write a function parse_requirements(text) that takes the contents of a requirements.txt file as a string (lines like 'requests==2.31.0') and returns a dictionary mapping each package name to its version.",
+        "hint": "Split the text into lines, then split each line on \"==\". The first part is the key and the second is the value.",
         "starterCode": "def parse_requirements(text):\n    # your code here\n    pass\n\nsample = \"requests==2.31.0\\nfastapi==0.110.0\"\nprint(parse_requirements(sample))\n",
         "solutionCode": "def parse_requirements(text):\n    result = {}\n    for line in text.strip().split(\"\\n\"):\n        name, version = line.split(\"==\")\n        result[name] = version\n    return result\n\nsample = \"requests==2.31.0\\nfastapi==0.110.0\"\nprint(parse_requirements(sample))\n",
         "quiz": [
@@ -744,6 +764,7 @@
         "exampleCode": "def squares_up_to(n):\n    for i in range(n):\n        yield i ** 2\n\nfor value in squares_up_to(5):\n    print(value)",
         "diagramSvg": "",
         "practiceInstructions": "Write a generator function fibonacci(n) that yields the first n numbers in the Fibonacci sequence (0, 1, 1, 2, 3, 5, ...).",
+        "hint": "Keep two numbers, a and b, starting at 0 and 1. In a loop, yield a, then update both with a, b = b, a + b.",
         "starterCode": "def fibonacci(n):\n    # your code here\n    pass\n\nfor num in fibonacci(8):\n    print(num)\n",
         "solutionCode": "def fibonacci(n):\n    a, b = 0, 1\n    for _ in range(n):\n        yield a\n        a, b = b, a + b\n\nfor num in fibonacci(8):\n    print(num)\n",
         "quiz": [
@@ -780,6 +801,7 @@
         "exampleCode": "def announce(func):\n    def wrapper(*args, **kwargs):\n        print(f\"Calling {func.__name__}\")\n        return func(*args, **kwargs)\n    return wrapper\n\n@announce\ndef add(a, b):\n    return a + b\n\nprint(add(3, 4))",
         "diagramSvg": "",
         "practiceInstructions": "Write a decorator called announce that prints \"Calling <function name>\" before running the decorated function, then apply it to a simple function of your choice and call it.",
+        "hint": "A decorator takes a function and returns a new one. Inside the wrapper, print the message using func.__name__, then call func and return its result.",
         "starterCode": "def announce(func):\n    # your code here\n    pass\n\n@announce\ndef greet(name):\n    return f\"Hello, {name}\"\n\nprint(greet(\"James\"))\n",
         "solutionCode": "def announce(func):\n    def wrapper(*args, **kwargs):\n        print(f\"Calling {func.__name__}\")\n        return func(*args, **kwargs)\n    return wrapper\n\n@announce\ndef greet(name):\n    return f\"Hello, {name}\"\n\nprint(greet(\"James\"))\n",
         "quiz": [
@@ -816,6 +838,7 @@
         "exampleCode": "class Timer:\n    def __enter__(self):\n        print(\"Starting\")\n        return self\n\n    def __exit__(self, exc_type, exc_value, traceback):\n        print(\"Finished\")\n\nwith Timer():\n    print(\"Doing work\")",
         "diagramSvg": "",
         "practiceInstructions": "Using contextlib.contextmanager, write a context manager called announce_block that prints \"Entering block\" before the block runs and \"Exiting block\" after it finishes.",
+        "hint": "Put @contextmanager above your function. Code before yield runs on entering, code after yield runs on leaving.",
         "starterCode": "from contextlib import contextmanager\n\n@contextmanager\ndef announce_block():\n    # your code here\n    pass\n\nwith announce_block():\n    print(\"Doing some work\")\n",
         "solutionCode": "from contextlib import contextmanager\n\n@contextmanager\ndef announce_block():\n    print(\"Entering block\")\n    yield\n    print(\"Exiting block\")\n\nwith announce_block():\n    print(\"Doing some work\")\n",
         "quiz": [
@@ -852,6 +875,7 @@
         "exampleCode": "import re\n\ntext = \"Order 12 has 3 items, order 45 has 7\"\nnumbers = re.findall(r\"\\d+\", text)\nprint(numbers)",
         "diagramSvg": "",
         "practiceInstructions": "Write a function looks_like_email(text) that uses the re module to return True if the string contains an @ symbol followed somewhere later by a dot, and False otherwise.",
+        "hint": "re.search looks anywhere in the string. In a pattern, .* means any characters and \\. means a real dot.",
         "starterCode": "import re\n\ndef looks_like_email(text):\n    # your code here\n    pass\n\nprint(looks_like_email(\"john@example.com\"))\nprint(looks_like_email(\"not an email\"))\n",
         "solutionCode": "import re\n\ndef looks_like_email(text):\n    return bool(re.search(r\"@.*\\.\", text))\n\nprint(looks_like_email(\"john@example.com\"))\nprint(looks_like_email(\"not an email\"))\n",
         "quiz": [
@@ -888,6 +912,7 @@
         "exampleCode": "from typing import Optional\n\ndef find_user(user_id: int) -> Optional[str]:\n    users = {1: \"John\", 2: \"Emma\"}\n    return users.get(user_id)\n\nprint(find_user(1))\nprint(find_user(99))",
         "diagramSvg": "",
         "practiceInstructions": "Add type hints to a function sum_list(numbers) that takes a list of integers and returns their sum as an integer.",
+        "hint": "Write numbers: List[int] for the parameter and -> int after the brackets.",
         "starterCode": "def sum_list(numbers):\n    # add type hints to the signature, then implement\n    pass\n\nprint(sum_list([1, 2, 3, 4]))\n",
         "solutionCode": "from typing import List\n\ndef sum_list(numbers: List[int]) -> int:\n    return sum(numbers)\n\nprint(sum_list([1, 2, 3, 4]))\n",
         "quiz": [
@@ -924,6 +949,7 @@
         "exampleCode": "def add(a, b):\n    return a + b\n\ndef test_add():\n    assert add(2, 3) == 5\n    assert add(-1, 1) == 0",
         "diagramSvg": "",
         "practiceInstructions": "Write a pytest-style test function test_is_palindrome() that checks the is_palindrome function from an earlier topic against both a normal case (\"Racecar\") and an edge case (an empty string, which should count as a palindrome).",
+        "hint": "A test is a function full of assert statements. Include the function you are testing, then call your test so it runs.",
         "starterCode": "def is_palindrome(s):\n    cleaned = s.lower()\n    return cleaned == cleaned[::-1]\n\ndef test_is_palindrome():\n    # your assertions here\n    pass\n\ntest_is_palindrome()\nprint(\"All tests passed\")\n",
         "solutionCode": "def is_palindrome(s):\n    cleaned = s.lower()\n    return cleaned == cleaned[::-1]\n\ndef test_is_palindrome():\n    assert is_palindrome(\"Racecar\") == True\n    assert is_palindrome(\"\") == True\n    assert is_palindrome(\"hello\") == False\n\ntest_is_palindrome()\nprint(\"All tests passed\")\n",
         "quiz": [
@@ -960,6 +986,7 @@
         "exampleCode": "import requests\n\nresponse = requests.get(\"https://api.github.com\")\nprint(response.status_code)\ndata = response.json()\nprint(list(data.keys())[:3])",
         "diagramSvg": "",
         "practiceInstructions": "Write a function fetch_json(url) that makes a GET request to the given URL, and returns the parsed JSON if the status code is 200, or None otherwise.",
+        "hint": "requests.get(url) returns a response. Check response.status_code before calling response.json().",
         "starterCode": "import requests\n\ndef fetch_json(url):\n    # your code here\n    pass\n\nresult = fetch_json(\"https://api.github.com\")\nprint(result is not None)\n",
         "solutionCode": "import requests\n\ndef fetch_json(url):\n    response = requests.get(url)\n    if response.status_code == 200:\n        return response.json()\n    return None\n\nresult = fetch_json(\"https://api.github.com\")\nprint(result is not None)\n",
         "quiz": [
@@ -3170,6 +3197,7 @@
         "exampleCode": "import numpy as np\n\narr = np.array([1, 2, 3, 4, 5])\nprint(arr + 10)\nprint(arr * 2)\nprint(arr.mean())\n\ngrid = np.array([[1, 2, 3], [4, 5, 6]])\nprint(grid.shape)",
         "diagramSvg": "",
         "practiceInstructions": "Create a NumPy array of the numbers 1 through 6. Print the array multiplied by 3, and print its sum using .sum().",
+        "hint": "np.array([...]) makes the array. Multiplying an array multiplies every element, with no loop needed.",
         "starterCode": "import numpy as np\n\narr = np.array([1, 2, 3, 4, 5, 6])\n# print arr multiplied by 3\n\n# print the sum of arr\n",
         "solutionCode": "import numpy as np\n\narr = np.array([1, 2, 3, 4, 5, 6])\nprint(arr * 3)\nprint(arr.sum())\n",
         "quiz": [
@@ -3206,6 +3234,7 @@
         "exampleCode": "import numpy as np\n\narr = np.array([5, 12, 8, 20, 3, 17])\nprint(arr[arr > 10])\n\ngrid = np.array([[1, 2, 3], [4, 5, 6]])\nprint(grid.sum(axis=1))\n\nflat = np.arange(12)\nprint(flat.reshape(3, 4))",
         "diagramSvg": "",
         "practiceInstructions": "Given the array of exam scores below, print only the scores greater than or equal to 60 using boolean indexing, then print the mean of all the scores.",
+        "hint": "scores >= 60 gives a list of True and False values. Put that inside scores[...] to keep only the True ones.",
         "starterCode": "import numpy as np\n\nscores = np.array([45, 72, 88, 59, 60, 91, 38])\n# print scores >= 60\n\n# print the mean of all scores\n",
         "solutionCode": "import numpy as np\n\nscores = np.array([45, 72, 88, 59, 60, 91, 38])\nprint(scores[scores >= 60])\nprint(scores.mean())\n",
         "quiz": [
@@ -3242,6 +3271,7 @@
         "exampleCode": "import pandas as pd\n\ndata = {\n    'name': ['Alice', 'Ben', 'Clara'],\n    'age': [25, 31, 29],\n}\ndf = pd.DataFrame(data)\nprint(df.head())\nprint(df.describe())\ndf['age_in_months'] = df['age'] * 12\nprint(df)",
         "diagramSvg": "",
         "practiceInstructions": "Given the DataFrame below, add a new column 'price_with_tax' equal to 'price' multiplied by 1.08, then print the DataFrame.",
+        "hint": "You can do maths on a whole column at once. Assign the result to df['price_with_tax'].",
         "starterCode": "import pandas as pd\n\ndata = {'item': ['Pen', 'Notebook', 'Bag'], 'price': [2.5, 4.0, 25.0]}\ndf = pd.DataFrame(data)\n# add price_with_tax column here\nprint(df)\n",
         "solutionCode": "import pandas as pd\n\ndata = {'item': ['Pen', 'Notebook', 'Bag'], 'price': [2.5, 4.0, 25.0]}\ndf = pd.DataFrame(data)\ndf['price_with_tax'] = df['price'] * 1.08\nprint(df)\n",
         "quiz": [
@@ -3278,6 +3308,7 @@
         "exampleCode": "import pandas as pd\n\ndata = {\n    'region': ['North', 'South', 'North', 'South'],\n    'sales': [100, 150, 200, 130],\n}\ndf = pd.DataFrame(data)\nprint(df[df['sales'] > 120])\nprint(df.groupby('region')['sales'].sum())",
         "diagramSvg": "",
         "practiceInstructions": "Given the DataFrame below, print only the rows where 'score' is at least 70, then print the average score grouped by 'subject'.",
+        "hint": "Filter rows with df[df['score'] >= 70]. For averages, group by 'subject', pick the 'score' column and take the mean.",
         "starterCode": "import pandas as pd\n\ndata = {'subject': ['Math', 'Math', 'Science', 'Science'], 'score': [65, 82, 91, 58]}\ndf = pd.DataFrame(data)\n# print rows with score >= 70\n\n# print average score grouped by subject\n",
         "solutionCode": "import pandas as pd\n\ndata = {'subject': ['Math', 'Math', 'Science', 'Science'], 'score': [65, 82, 91, 58]}\ndf = pd.DataFrame(data)\nprint(df[df['score'] >= 70])\nprint(df.groupby('subject')['score'].mean())\n",
         "quiz": [
@@ -3933,6 +3964,7 @@
         "exampleCode": "SELECT name, email FROM customers;\n\nSELECT * FROM orders WHERE amount > 100;\n\nSELECT item, amount FROM orders\nWHERE item IN ('Monitor', 'Keyboard')\nORDER BY amount DESC\nLIMIT 5;",
         "diagramSvg": "",
         "practiceInstructions": "A products table has been created and filled with sample rows (name, category, price). Write a query that selects the name and price of every product in the 'Electronics' category with a price greater than 50, ordered by price from highest to lowest.",
+        "hint": "Use WHERE with two conditions joined by AND, then ORDER BY price DESC. Text values go in single quotes.",
         "starterCode": "import sqlite3\n\nconn = sqlite3.connect(\":memory:\")\ncursor = conn.cursor()\ncursor.execute(\"CREATE TABLE products (name TEXT, category TEXT, price REAL)\")\ncursor.executemany(\n    \"INSERT INTO products VALUES (?, ?, ?)\",\n    [\n        (\"Headphones\", \"Electronics\", 59.99),\n        (\"Desk Lamp\", \"Home\", 24.50),\n        (\"Monitor\", \"Electronics\", 210.00),\n        (\"Mouse\", \"Electronics\", 15.00),\n        (\"Keyboard\", \"Electronics\", 89.00),\n    ],\n)\nconn.commit()\n\n# Write your SELECT query here\nquery = \"\"\nfor row in cursor.execute(query):\n    print(row)\n",
         "solutionCode": "import sqlite3\n\nconn = sqlite3.connect(\":memory:\")\ncursor = conn.cursor()\ncursor.execute(\"CREATE TABLE products (name TEXT, category TEXT, price REAL)\")\ncursor.executemany(\n    \"INSERT INTO products VALUES (?, ?, ?)\",\n    [\n        (\"Headphones\", \"Electronics\", 59.99),\n        (\"Desk Lamp\", \"Home\", 24.50),\n        (\"Monitor\", \"Electronics\", 210.00),\n        (\"Mouse\", \"Electronics\", 15.00),\n        (\"Keyboard\", \"Electronics\", 89.00),\n    ],\n)\nconn.commit()\n\nquery = (\n    \"SELECT name, price FROM products \"\n    \"WHERE category = 'Electronics' AND price > 50 \"\n    \"ORDER BY price DESC\"\n)\nfor row in cursor.execute(query):\n    print(row)\n",
         "quiz": [
@@ -3969,6 +4001,7 @@
         "exampleCode": "SELECT customer_id, SUM(amount) AS total_spent\nFROM orders\nGROUP BY customer_id\nHAVING SUM(amount) > 100\nORDER BY total_spent DESC;\n\nSELECT category, COUNT(*) AS num_products, AVG(price) AS avg_price\nFROM products\nGROUP BY category;",
         "diagramSvg": "",
         "practiceInstructions": "An orders table has been created with sample rows (customer_id, item, amount). Write a query that returns each customer_id along with their total amount spent (as total_spent), including only customers whose total exceeds 100, ordered by total_spent descending.",
+        "hint": "GROUP BY customer_id and use SUM(amount) AS total_spent. To filter on a total, use HAVING, not WHERE.",
         "starterCode": "import sqlite3\n\nconn = sqlite3.connect(\":memory:\")\ncursor = conn.cursor()\ncursor.execute(\"CREATE TABLE orders (customer_id INTEGER, item TEXT, amount REAL)\")\ncursor.executemany(\n    \"INSERT INTO orders VALUES (?, ?, ?)\",\n    [\n        (1, \"Headphones\", 59.99),\n        (1, \"Keyboard\", 89.00),\n        (2, \"Monitor\", 210.00),\n        (2, \"Mouse\", 15.00),\n        (3, \"Desk Lamp\", 24.50),\n    ],\n)\nconn.commit()\n\nquery = \"\"\nfor row in cursor.execute(query):\n    print(row)\n",
         "solutionCode": "import sqlite3\n\nconn = sqlite3.connect(\":memory:\")\ncursor = conn.cursor()\ncursor.execute(\"CREATE TABLE orders (customer_id INTEGER, item TEXT, amount REAL)\")\ncursor.executemany(\n    \"INSERT INTO orders VALUES (?, ?, ?)\",\n    [\n        (1, \"Headphones\", 59.99),\n        (1, \"Keyboard\", 89.00),\n        (2, \"Monitor\", 210.00),\n        (2, \"Mouse\", 15.00),\n        (3, \"Desk Lamp\", 24.50),\n    ],\n)\nconn.commit()\n\nquery = (\n    \"SELECT customer_id, SUM(amount) AS total_spent FROM orders \"\n    \"GROUP BY customer_id HAVING SUM(amount) > 100 \"\n    \"ORDER BY total_spent DESC\"\n)\nfor row in cursor.execute(query):\n    print(row)\n",
         "quiz": [
@@ -4005,6 +4038,7 @@
         "exampleCode": "SELECT orders.item, orders.amount, customers.name\nFROM orders\nJOIN customers ON orders.customer_id = customers.id;\n\n-- Every customer, even those with no orders at all:\nSELECT customers.name, orders.item\nFROM customers\nLEFT JOIN orders ON customers.id = orders.customer_id;",
         "diagramSvg": "",
         "practiceInstructions": "Two tables, customers and orders, have been created with sample data. Write a JOIN query that returns each order's item and amount, along with the name of the customer who placed it.",
+        "hint": "JOIN customers to orders ON the customer's id matching the order's customer_id, then select the columns you need.",
         "starterCode": "import sqlite3\n\nconn = sqlite3.connect(\":memory:\")\ncursor = conn.cursor()\ncursor.execute(\"CREATE TABLE customers (id INTEGER, name TEXT)\")\ncursor.execute(\"CREATE TABLE orders (id INTEGER, customer_id INTEGER, item TEXT, amount REAL)\")\ncursor.executemany(\"INSERT INTO customers VALUES (?, ?)\", [(1, \"Alice Chen\"), (2, \"Marcus Reyes\")])\ncursor.executemany(\n    \"INSERT INTO orders VALUES (?, ?, ?, ?)\",\n    [(1, 1, \"Headphones\", 59.99), (2, 1, \"Keyboard\", 89.00), (3, 2, \"Monitor\", 210.00)],\n)\nconn.commit()\n\nquery = \"\"\nfor row in cursor.execute(query):\n    print(row)\n",
         "solutionCode": "import sqlite3\n\nconn = sqlite3.connect(\":memory:\")\ncursor = conn.cursor()\ncursor.execute(\"CREATE TABLE customers (id INTEGER, name TEXT)\")\ncursor.execute(\"CREATE TABLE orders (id INTEGER, customer_id INTEGER, item TEXT, amount REAL)\")\ncursor.executemany(\"INSERT INTO customers VALUES (?, ?)\", [(1, \"Alice Chen\"), (2, \"Marcus Reyes\")])\ncursor.executemany(\n    \"INSERT INTO orders VALUES (?, ?, ?, ?)\",\n    [(1, 1, \"Headphones\", 59.99), (2, 1, \"Keyboard\", 89.00), (3, 2, \"Monitor\", 210.00)],\n)\nconn.commit()\n\nquery = (\n    \"SELECT orders.item, orders.amount, customers.name FROM orders \"\n    \"JOIN customers ON orders.customer_id = customers.id\"\n)\nfor row in cursor.execute(query):\n    print(row)\n",
         "quiz": [
@@ -4041,6 +4075,7 @@
         "exampleCode": "-- Subquery nested inside WHERE\nSELECT name FROM customers\nWHERE id IN (SELECT customer_id FROM orders WHERE amount > 200);\n\n-- The same logic, expressed as a CTE\nWITH big_spenders AS (\n    SELECT customer_id FROM orders GROUP BY customer_id HAVING SUM(amount) > 200\n)\nSELECT name FROM customers WHERE id IN (SELECT customer_id FROM big_spenders);",
         "diagramSvg": "",
         "practiceInstructions": "Using the given orders and customers tables, write a query using a CTE named high_value that finds customer_ids with a total amount spent greater than 100, then select the names of customers whose id appears in high_value.",
+        "hint": "Start with WITH high_value AS (...), grouping orders by customer and keeping sums over 100. Then select names WHERE id IN (SELECT customer_id FROM high_value).",
         "starterCode": "import sqlite3\n\nconn = sqlite3.connect(\":memory:\")\ncursor = conn.cursor()\ncursor.execute(\"CREATE TABLE customers (id INTEGER, name TEXT)\")\ncursor.execute(\"CREATE TABLE orders (customer_id INTEGER, amount REAL)\")\ncursor.executemany(\"INSERT INTO customers VALUES (?, ?)\", [(1, \"Alice Chen\"), (2, \"Marcus Reyes\"), (3, \"Priya Nair\")])\ncursor.executemany(\n    \"INSERT INTO orders VALUES (?, ?)\",\n    [(1, 59.99), (1, 89.00), (2, 210.00), (3, 15.00)],\n)\nconn.commit()\n\nquery = \"\"\nfor row in cursor.execute(query):\n    print(row)\n",
         "solutionCode": "import sqlite3\n\nconn = sqlite3.connect(\":memory:\")\ncursor = conn.cursor()\ncursor.execute(\"CREATE TABLE customers (id INTEGER, name TEXT)\")\ncursor.execute(\"CREATE TABLE orders (customer_id INTEGER, amount REAL)\")\ncursor.executemany(\"INSERT INTO customers VALUES (?, ?)\", [(1, \"Alice Chen\"), (2, \"Marcus Reyes\"), (3, \"Priya Nair\")])\ncursor.executemany(\n    \"INSERT INTO orders VALUES (?, ?)\",\n    [(1, 59.99), (1, 89.00), (2, 210.00), (3, 15.00)],\n)\nconn.commit()\n\nquery = (\n    \"WITH high_value AS (\"\n    \"SELECT customer_id FROM orders GROUP BY customer_id HAVING SUM(amount) > 100\"\n    \") \"\n    \"SELECT name FROM customers WHERE id IN (SELECT customer_id FROM high_value)\"\n)\nfor row in cursor.execute(query):\n    print(row)\n",
         "quiz": [
@@ -4077,6 +4112,7 @@
         "exampleCode": "INSERT INTO customers (name, email) VALUES ('Dana Kim', 'dana@example.com');\n\nUPDATE customers SET email = 'dana.kim@example.com' WHERE name = 'Dana Kim';\n\nDELETE FROM orders WHERE amount < 5;",
         "diagramSvg": "",
         "practiceInstructions": "A products table has been created with sample data. Insert a new product ('Webcam', 'Electronics', 45.00), then update the price of 'Mouse' to 12.00, then delete any product priced under 20. Print the final contents of the table.",
+        "hint": "Use three statements in order: INSERT INTO, UPDATE ... SET ... WHERE, then DELETE FROM ... WHERE. Finish with a SELECT to see the table.",
         "starterCode": "import sqlite3\n\nconn = sqlite3.connect(\":memory:\")\ncursor = conn.cursor()\ncursor.execute(\"CREATE TABLE products (name TEXT, category TEXT, price REAL)\")\ncursor.executemany(\n    \"INSERT INTO products VALUES (?, ?, ?)\",\n    [(\"Mouse\", \"Electronics\", 15.00), (\"Monitor\", \"Electronics\", 210.00), (\"Desk Lamp\", \"Home\", 24.50)],\n)\nconn.commit()\n\n# Insert, update, and delete here\n\nconn.commit()\nfor row in cursor.execute(\"SELECT * FROM products\"):\n    print(row)\n",
         "solutionCode": "import sqlite3\n\nconn = sqlite3.connect(\":memory:\")\ncursor = conn.cursor()\ncursor.execute(\"CREATE TABLE products (name TEXT, category TEXT, price REAL)\")\ncursor.executemany(\n    \"INSERT INTO products VALUES (?, ?, ?)\",\n    [(\"Mouse\", \"Electronics\", 15.00), (\"Monitor\", \"Electronics\", 210.00), (\"Desk Lamp\", \"Home\", 24.50)],\n)\nconn.commit()\n\ncursor.execute(\"INSERT INTO products VALUES ('Webcam', 'Electronics', 45.00)\")\ncursor.execute(\"UPDATE products SET price = 12.00 WHERE name = 'Mouse'\")\ncursor.execute(\"DELETE FROM products WHERE price < 20\")\n\nconn.commit()\nfor row in cursor.execute(\"SELECT * FROM products\"):\n    print(row)\n",
         "quiz": [
@@ -4113,6 +4149,7 @@
         "exampleCode": "CREATE INDEX idx_customer_id ON orders (customer_id);\n\n-- Shows whether this query uses the index or scans the whole table\nEXPLAIN QUERY PLAN\nSELECT * FROM orders WHERE customer_id = 2;",
         "diagramSvg": "",
         "practiceInstructions": "An orders table with many rows has been created. Create an index on the customer_id column, then use EXPLAIN QUERY PLAN to check whether a query filtering on customer_id uses that index. Print the query plan's output.",
+        "hint": "The statement is CREATE INDEX name ON table(column). Then put EXPLAIN QUERY PLAN in front of your SELECT and print the rows it returns.",
         "starterCode": "import sqlite3\n\nconn = sqlite3.connect(\":memory:\")\ncursor = conn.cursor()\ncursor.execute(\"CREATE TABLE orders (id INTEGER, customer_id INTEGER, amount REAL)\")\ncursor.executemany(\n    \"INSERT INTO orders VALUES (?, ?, ?)\",\n    [(i, i % 10, float(i)) for i in range(200)],\n)\nconn.commit()\n\n# Create the index here\n\nfor row in cursor.execute(\"EXPLAIN QUERY PLAN SELECT * FROM orders WHERE customer_id = 3\"):\n    print(row)\n",
         "solutionCode": "import sqlite3\n\nconn = sqlite3.connect(\":memory:\")\ncursor = conn.cursor()\ncursor.execute(\"CREATE TABLE orders (id INTEGER, customer_id INTEGER, amount REAL)\")\ncursor.executemany(\n    \"INSERT INTO orders VALUES (?, ?, ?)\",\n    [(i, i % 10, float(i)) for i in range(200)],\n)\nconn.commit()\n\ncursor.execute(\"CREATE INDEX idx_customer_id ON orders (customer_id)\")\n\nfor row in cursor.execute(\"EXPLAIN QUERY PLAN SELECT * FROM orders WHERE customer_id = 3\"):\n    print(row)\n",
         "quiz": [
@@ -4185,6 +4222,7 @@
         "exampleCode": "SELECT\n    customer_id,\n    COUNT(*) AS num_orders,\n    SUM(amount) AS total_spent,\n    AVG(amount) AS avg_order_value\nFROM orders\nGROUP BY customer_id;\n\n-- A window function: ranks each customer's orders by recency\n-- without collapsing the individual order rows\nSELECT\n    customer_id,\n    order_date,\n    ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS recency_rank\nFROM orders;",
         "diagramSvg": "",
         "practiceInstructions": "An orders table has been created with sample data (customer_id, amount). Write a feature query that returns, for each customer_id, the number of orders (num_orders), total amount spent (total_spent), and average order value (avg_order_value).",
+        "hint": "GROUP BY customer_id, then use COUNT(*), SUM(amount) and AVG(amount), naming each with AS.",
         "starterCode": "import sqlite3\n\nconn = sqlite3.connect(\":memory:\")\ncursor = conn.cursor()\ncursor.execute(\"CREATE TABLE orders (customer_id INTEGER, amount REAL)\")\ncursor.executemany(\n    \"INSERT INTO orders VALUES (?, ?)\",\n    [(1, 59.99), (1, 89.00), (2, 210.00), (2, 15.00), (2, 45.00), (3, 24.50)],\n)\nconn.commit()\n\nquery = \"\"\nfor row in cursor.execute(query):\n    print(row)\n",
         "solutionCode": "import sqlite3\n\nconn = sqlite3.connect(\":memory:\")\ncursor = conn.cursor()\ncursor.execute(\"CREATE TABLE orders (customer_id INTEGER, amount REAL)\")\ncursor.executemany(\n    \"INSERT INTO orders VALUES (?, ?)\",\n    [(1, 59.99), (1, 89.00), (2, 210.00), (2, 15.00), (2, 45.00), (3, 24.50)],\n)\nconn.commit()\n\nquery = (\n    \"SELECT customer_id, COUNT(*) AS num_orders, \"\n    \"SUM(amount) AS total_spent, AVG(amount) AS avg_order_value \"\n    \"FROM orders GROUP BY customer_id\"\n)\nfor row in cursor.execute(query):\n    print(row)\n",
         "quiz": [
