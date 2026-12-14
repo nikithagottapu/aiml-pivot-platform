@@ -27,7 +27,9 @@ export default function ActivityCalendar({ activity }) {
         {Array.from({ length: days }, (_, i) => {
           const date = new Date(month.getFullYear(), month.getMonth(), i + 1);
           const key = fmtDate(date);
-          const kind = key === fmtDate(today) ? 'cal-today' : activity.has(key) ? 'cal-done' : date < today ? 'cal-missed' : '';
+          const isToday = key === fmtDate(today);
+          const state = activity.has(key) ? 'cal-done' : !isToday && date < today ? 'cal-missed' : '';
+          const kind = `${state} ${isToday ? 'cal-today' : ''}`;
           return <div key={key} className={`cal-day ${kind}`}>{i + 1}</div>;
         })}
       </div>
