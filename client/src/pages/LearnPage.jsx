@@ -55,7 +55,7 @@ export default function LearnPage({ homeRequest }) {
   }
 
   return (
-    <div className="layout">
+    <div className={track ? 'layout' : 'layout layout-home'}>
       {track && (
         <aside className="sidebar-left">
           <Sidebar

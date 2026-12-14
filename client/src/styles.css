@@ -615,3 +615,9 @@
     border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm);
   }
   .home-card:hover { border-color: var(--accent); }
+  /* Home page has no left list, so the two columns share the full width. */
+  @media (min-width: 1001px) {
+    .layout-home { max-width: 1600px; }
+    .layout-home main { max-width: none; }
+    .layout-home aside.sidebar-right { width: 380px; }
+  }
